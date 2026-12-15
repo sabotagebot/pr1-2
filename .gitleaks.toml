@@ -1,0 +1,9 @@
+# Стандартні правила gitleaks + власне правило для вшитих секретів демо.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "demo-hardcoded-secret-key"
+description = "Вшитий у код секретний ключ/пароль (демо)"
+regex = '''(?i)(secret_key|password)\s*=\s*["'][^"']{6,}["']'''
+tags = ["secret", "demo"]
