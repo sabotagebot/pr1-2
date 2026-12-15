@@ -1,0 +1,8 @@
+Risk ID,Threat,Location,Likelihood,Impact,Severity,Owner,Status,Mitigation
+R1,SQL Injection,src/app.py:search(),High,High,Critical,Dev,Open,Параметризовані запити; валідація вводу
+R2,Reflected XSS,src/app.py:echo(),Med,Med,High,Dev,Open,Екранування виводу; CSP; HttpOnly cookie
+R3,Weak authentication,src/app.py:login() / src/db.py,High,High,Critical,Dev,Open,Хешування паролів (PBKDF2/Argon2); lockout; прапорці cookie
+R4,Vulnerable dependencies,requirements.txt,Med,High,High,DevOps,Open,Оновити версії; Dependabot; pip-audit у CI
+R5,Hardcoded secret,src/app.py (SECRET_KEY),Med,High,High,DevOps,Open,Секрети лише в ENV/CI secrets
+R6,Missing security headers,усі відповіді,High,Low,Medium,Dev,Open,CSP; X-Content-Type-Options; X-Frame-Options; Referrer-Policy
+R7,Debug mode enabled,src/app.py (debug=True),Med,Med,Medium,DevOps,Open,Вимкнути debug у проді; керувати через ENV
