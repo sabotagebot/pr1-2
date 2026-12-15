@@ -21,17 +21,15 @@ jobs:
           python src/db.py
           nohup python -m flask --app src/app.py run --host=0.0.0.0 --port=5000 \
             > app.log 2>&1 &
-          # ВИПРАВЛЕНО: замість фіксованого sleep — очікування готовності
           for i in $(seq 1 20); do
             curl -sf http://127.0.0.1:5000/ >/dev/null && break
             sleep 1
           done
           curl -s http://127.0.0.1:5000/ >/dev/null || (cat app.log; exit 1)
-      # ВИПРАВЛЕНО: ZAP у контейнері не бачить 127.0.0.1 раннера.
-      # Запускаємо з --network host, щоб дістатися застосунку.
       - name: ZAP Baseline Scan
         run: |
           mkdir -p reports/zap
+          chmod -R 777 reports/zap
           docker run --network host -v "$PWD/reports/zap:/zap/wrk:rw" \
             -t ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py -t http://127.0.0.1:5000 \
