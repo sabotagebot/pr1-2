@@ -1,9 +1,17 @@
-# Стандартні правила gitleaks + власне правило для вшитих секретів демо.
+# Стандартні правила gitleaks + власні правила для вшитих секретів демо.
 [extend]
 useDefault = true
 
+# Запасний секрет у os.environ.get("SECRET_KEY", "...") — вшитий у код.
 [[rules]]
-id = "demo-hardcoded-secret-key"
-description = "Вшитий у код секретний ключ/пароль (демо)"
-regex = '''(?i)(secret_key|password)\s*=\s*["'][^"']{6,}["']'''
+id = "demo-hardcoded-fallback-secret"
+description = "Вшитий запасний секрет (fallback) у os.environ.get"
+regex = '''os\.environ\.get\(\s*["'][A-Za-z_]*(SECRET|KEY|PASSWORD|TOKEN|PWD)[A-Za-z_]*["']\s*,\s*["'][^"']{6,}["']\s*\)'''
+tags = ["secret", "demo"]
+
+# Паролі у відкритому вигляді в сідах БД (демонстрація поганого зберігання).
+[[rules]]
+id = "demo-plaintext-password"
+description = "Пароль у відкритому вигляді (демо-дані)"
+regex = '''["'](alice123|bob12345)["']'''
 tags = ["secret", "demo"]
